@@ -57,6 +57,13 @@ def gate_problems(text):
         problems.append("entry has leading or trailing whitespace")
     if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in text):
         problems.append("entry contains control characters or a newline")
+    if "\r" in text:
+        problems.append("entry contains a carriage return")
+    # The brief asks for one sentence: exactly one sentence-ending
+    # mark, and it must be the final character.
+    endings = [ch for ch in text if ch in ".!?"]
+    if endings != ["."] or not text.endswith("."):
+        problems.append("entry is not exactly one sentence ending in a period")
     return problems
 
 
